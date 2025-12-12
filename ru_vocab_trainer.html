@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对外俄语 B1–C2 词汇练习</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 { font-size: 24px; margin-bottom: 16px; }
+    select, button, input {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    button { cursor: pointer; }
+    .word {
+      font-size: 28px;
+      margin: 24px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+    .msg {
+      margin-top: 16px;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>对外俄语 B1–C2 词汇练习</h1>
+
+    <label>选择等级：</label>
+    <select id="level">
+      <option value="B1">B1</option>
+      <option value="B2">B2</option>
+      <option value="C1">C1</option>
+      <option value="C2">C2</option>
+    </select>
+
+    <button id="start">开始练习</button>
+
+    <div class="word" id="word"></div>
+
+    <input id="answer" placeholder="输入中文意思..." />
+    <button id="check">提交</button>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    const vocab = {
+      B1: [
+        {ru: "обсуждать", zh: "讨论"},
+        {ru: "предлагать", zh: "提出"},
+        {ru: "сравнивать", zh: "比较"}
+      ],
+      B2: [
+        {ru: "подтверждать", zh: "确认"},
+        {ru: "отказаться", zh: "拒绝"},
+        {ru: "учитывать", zh: "考虑到"}
+      ],
+      C1: [
+        {ru: "представление", zh: "概念/呈现"},
+        {ru: "обеспечивать", zh: "确保"},
+        {ru: "сопоставлять", zh: "对照、比较"}
+      ],
+      C2: [
+        {ru: "многогранный", zh: "多元的"},
+        {ru: "обоснование", zh: "论证、依据"},
+        {ru: "противоречивый", zh: "矛盾的"}
+      ]
+    };
+
+    let currentList = [];
+    let currentWord = null;
+
+    function pickWord() {
+      const idx = Math.floor(Math.random() * currentList.length);
+      currentWord = currentList[idx];
+      document.getElementById('word').textContent = currentWord.ru;
+      document.getElementById('msg').textContent = "";
+      document.getElementById('answer').value = "";
+    }
+
+    document.getElementById('start').addEventListener('click', () => {
+      const level = document.getElementById('level').value;
+      currentList = vocab[level];
+      pickWord();
+    });
+
+    document.getElementById('check').addEventListener('click', () => {
+      if (!currentWord) return;
+      const ans = document.getElementById('answer').value.trim();
+      const correct = currentWord.zh;
+      const msg = document.getElementById('msg');
+
+      if (ans === correct) {
+        msg.textContent = "✔ 正确！下一题走起！";
+        setTimeout(pickWord, 900);
+      } else {
+        msg.textContent = `✖ 不太对，正确答案是：${correct}`;
+      }
+    });
+  </script>
+</body>
+</html>
